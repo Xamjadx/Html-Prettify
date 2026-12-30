@@ -1,0 +1,14 @@
+<p>Live HTML and JavaScript playgrounds rely on <code>&lt;iframe&gt;</code> elements to render user code alongside the editor. However, one of the most common security mistakes on the web is misconfiguring the <code>sandbox</code> attribute.</p>
+
+<h2>The Dangerous Combination: allow-scripts + allow-same-origin</h2>
+<p>At first glance, writing <code>&lt;iframe sandbox="allow-scripts allow-same-origin"&gt;</code> looks safe because the word "sandbox" is present. In reality, browsers explicitly warn against combining those two flags on same-origin content: a script running inside that frame can access <code>window.frameElement</code>, remove its own <code>sandbox</code> attribute, reload, and read the parent page's cookies and <code>localStorage</code>.</p>
+
+<h2>The Secure Pattern: Opaque Origin + postMessage</h2>
+<p>To truly isolate untrusted HTML and JavaScript previews:</p>
+<ol>
+  <li>Use <code>sandbox="allow-scripts allow-modals allow-forms allow-popups"</code> and <strong>omit</strong> <code>allow-same-origin</code>.</li>
+  <li>Render user markup via <code>srcdoc</code> so the preview executes in a unique opaque origin that cannot inspect parent DOM or storage.</li>
+  <li>Capture <code>console.log</code>, <code>console.warn</code>, <code>console.error</code>, and runtime exceptions inside the iframe and forward sanitized messages to the parent console panel using <code>parent.postMessage(...)</code> tagged with a per-run token.</li>
+</ol>
+
+<p>This pattern gives developers a full interactive preview and live debugging console while maintaining strict browser-enforced isolation.</p>

@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' data-theme='dark' dir='ltr' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:if cond='data:blog.metaDescription'>
+    <meta expr:content='data:blog.metaDescription' name='description'/>
+  <b:else/>
+    <meta content='Format, minify, and run HTML, CSS, JavaScript, TypeScript, Python 3, SQL, Markdown, JSON, and SVG directly in your browser with HTML Prettify Studio.' name='description'/>
+  </b:if>
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+
+  <!-- CodeMirror 5 & Studio Styles (loaded on Homepage) -->
+  <b:if cond='data:view.isHomepage'>
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css' rel='stylesheet'/>
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.css' rel='stylesheet'/>
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css' rel='stylesheet'/>
+  </b:if>
+  <link href='https://xamjadx.github.io/Html-Prettify/css/styles.css' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+/* ==========================================================================
+   HTML Prettify Studio — Google Blogger Theme Skin (AdSense Ready)
+   ========================================================================== */
+body {
+  background: var(--bg-canvas, #0d1117);
+  color: var(--text-primary, #e6edf3);
+  font-family: var(--font-sans, 'Inter', 'IBM Plex Sans Arabic', sans-serif);
+  margin: 0;
+  padding: 0;
+}
+
+.blogger-header-bar {
+  height: 54px;
+  background: var(--bg-surface, #161b22);
+  border-bottom: 1px solid var(--border-subtle, rgba(240,246,252,0.08));
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.blogger-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary, #e6edf3);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.blogger-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.blogger-nav-links a {
+  color: var(--text-secondary, #8b949e);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.blogger-nav-links a:hover {
+  color: var(--text-primary, #e6edf3);
+}
+
+.blogger-content-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+/* Official Blogger AdSense Gadget Zones */
+.blogger-ad-zone {
+  max-width: 1120px;
+  margin: 0 auto 32px;
+  text-align: center;
+  min-height: 20px;
+}
+
+.blogger-ad-zone .widget {
+  margin: 12px auto;
+}
+
+/* Blog Posts Feed & Single Article View */
+.blog-posts-heading {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: var(--text-primary, #e6edf3);
+  letter-spacing: -0.02em;
+}
+
+.blog-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.post-card {
+  background: var(--bg-surface, #161b22);
+  border: 1px solid var(--border-subtle, rgba(240,246,252,0.08));
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s;
+}
+
+.post-card:hover {
+  border-color: var(--border-strong, rgba(240,246,252,0.24));
+}
+
+.post-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.38;
+}
+
+.post-card-title a {
+  color: var(--text-primary, #e6edf3);
+  text-decoration: none;
+}
+
+.post-card-title a:hover {
+  color: var(--accent-info, #58a6ff);
+}
+
+.post-meta {
+  font-size: 12px;
+  color: var(--text-muted, #6e7681);
+  font-family: var(--font-mono, monospace);
+}
+
+.post-snippet {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #8b949e);
+  margin: 0;
+}
+
+.post-read-more {
+  margin-top: auto;
+  display: inline-block;
+  color: var(--accent-info, #58a6ff);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.single-article {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--bg-surface, #161b22);
+  border: 1px solid var(--border-subtle, rgba(240,246,252,0.08));
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.single-article h1 {
+  font-size: 1.9rem;
+  line-height: 1.28;
+  margin: 0 0 12px;
+  color: var(--text-primary, #e6edf3);
+}
+
+.article-body {
+  margin-top: 22px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--text-secondary, #8b949e);
+}
+
+.article-body h2, .article-body h3 {
+  color: var(--text-primary, #e6edf3);
+  margin: 1.6em 0 0.6em;
+}
+
+.article-body p {
+  margin: 0 0 1em;
+}
+
+.article-body ul, .article-body ol {
+  margin: 0 0 1.2em 1.4em;
+}
+
+.article-body pre {
+  background: var(--bg-canvas, #0d1117);
+  border: 1px solid var(--border-default, rgba(240,246,252,0.14));
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--text-primary, #e6edf3);
+}
+
+.article-body code {
+  font-family: var(--font-mono, monospace);
+  background: var(--bg-elevated, #1c2128);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.article-body a {
+  color: var(--accent-info, #58a6ff);
+}
+
+.blog-pager {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blog-pager a {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--bg-surface, #161b22);
+  border: 1px solid var(--border-default, rgba(240,246,252,0.14));
+  color: var(--text-primary, #e6edf3);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.blogger-footer {
+  border-top: 1px solid var(--border-subtle, rgba(240,246,252,0.08));
+  background: var(--bg-surface, #161b22);
+  padding: 28px 20px;
+}
+
+.blogger-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.blogger-footer-links ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.blogger-footer-links a {
+  color: var(--text-secondary, #8b949e);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+
+.blogger-footer-links a:hover {
+  color: var(--accent-info, #58a6ff);
+}
+
+@media (max-width: 720px) {
+  .single-article {
+    padding: 20px;
+  }
+}
+  ]]></b:skin>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HOMEPAGE: Full Interactive 7-Language / 10-Mode HTML Prettify Studio
+       ====================================================================== -->
+  <b:if cond='data:view.isHomepage'>
+    <div class='workbench' id='workbench'>
+      <header class='topbar' role='banner'>
+        <div class='topbar-left'>
+          <a class='brand' expr:href='data:blog.homepageUrl'>
+            <span aria-hidden='true' class='brand-mark'>&lt;/&gt;</span>
+            <h1 class='brand-title'><data:blog.title/></h1>
+          </a>
+          <div aria-hidden='true' class='divider-v'/>
+          <div class='lang-selector-wrap'>
+            <label class='sr-only' data-i18n='selectLanguage' for='languageSelect'>Programming Language</label>
+            <select aria-label='Programming Language' class='lang-select' id='languageSelect'>
+              <option value='web'>Web Studio (HTML + CSS + JS)</option>
+              <option value='html'>HTML (Single File)</option>
+              <option value='javascript'>JavaScript (ES6+)</option>
+              <option value='typescript'>TypeScript</option>
+              <option value='css'>CSS Playground</option>
+              <option value='python'>Python 3 (Pyodide)</option>
+              <option value='sql'>SQL (SQLite)</option>
+              <option value='markdown'>Markdown</option>
+              <option value='json'>JSON Inspector</option>
+              <option value='svg'>SVG Studio</option>
+            </select>
+          </div>
+          <div class='template-wrap'>
+            <label class='sr-only' data-i18n='templates' for='templateSelect'>Templates</label>
+            <select aria-label='Starter Templates' class='template-select' id='templateSelect'/>
+          </div>
+        </div>
+
+        <div class='topbar-center'>
+          <button class='action-btn action-run' id='runBtn' title='Run (Ctrl+Enter)' type='button'>
+            <span data-i18n='run'>Run</span>
+          </button>
+          <button class='action-btn action-prettify' id='formatBtn' title='Prettify (Ctrl+Shift+F)' type='button'>
+            <span data-i18n='prettify'>Prettify</span>
+          </button>
+          <button class='action-btn' id='minifyBtn' title='Minify (Ctrl+Shift+M)' type='button'>
+            <span data-i18n='minify'>Minify</span>
+          </button>
+        </div>
+
+        <div class='topbar-right'>
+          <button aria-label='Copy Code' class='icon-btn' id='copyBtn' title='Copy Code' type='button'>&#128203;</button>
+          <button aria-label='Import File' class='icon-btn' id='importBtn' title='Import File' type='button'>&#8679;</button>
+          <input accept='.html,.htm,.css,.js,.mjs,.ts,.py,.sql,.md,.markdown,.json,.svg,.xml,.txt' class='sr-only' id='fileInput' type='file'/>
+          <button aria-label='Download File' class='icon-btn' id='downloadBtn' title='Download File (Ctrl+S)' type='button'>&#8681;</button>
+          <button aria-label='Copy Share Link' class='icon-btn' id='shareBtn' title='Copy Share Link' type='button'>&#128279;</button>
+
+          <div aria-hidden='true' class='divider-v'/>
+
+          <div class='popover-anchor'>
+            <button aria-expanded='false' aria-label='Settings' class='icon-btn' id='settingsBtn' title='Settings' type='button'>&#9881;</button>
+            <div aria-label='Editor Settings' class='popover' hidden='hidden' id='settingsPopover' role='dialog'>
+              <div class='popover-title' data-i18n='editorSettings'>Editor Settings</div>
+              <label class='setting-row'>
+                <span data-i18n='autoRun'>Auto-Run on Edit</span>
+                <input checked='checked' id='autoRunToggle' type='checkbox'/>
+              </label>
+              <label class='setting-row'>
+                <span data-i18n='wordWrap'>Word Wrap</span>
+                <input id='wordWrapToggle' type='checkbox'/>
+              </label>
+              <div class='setting-row'>
+                <span data-i18n='indentSize'>Indent Size</span>
+                <select class='mini-select' id='indentSelect'>
+                  <option value='2'>2 spaces</option>
+                  <option selected='selected' value='4'>4 spaces</option>
+                </select>
+              </div>
+              <div class='setting-row'>
+                <span data-i18n='fontSize'>Font Size</span>
+                <select class='mini-select' id='fontSizeSelect'>
+                  <option value='13'>13px</option>
+                  <option selected='selected' value='14'>14px</option>
+                  <option value='16'>16px</option>
+                  <option value='18'>18px</option>
+                </select>
+              </div>
+              <div class='setting-row'>
+                <span data-i18n='layout'>Layout</span>
+                <select class='mini-select' id='layoutSelect'>
+                  <option data-i18n='layoutSplit' value='horizontal'>Split</option>
+                  <option data-i18n='layoutStacked' value='vertical'>Stacked</option>
+                </select>
+              </div>
+              <hr class='popover-sep'/>
+              <button class='popover-action-btn' id='shortcutsBtn' type='button'>
+                <span data-i18n='keyboardShortcuts'>Keyboard Shortcuts</span>
+                <kbd>?</kbd>
+              </button>
+            </div>
+          </div>
+
+          <label class='sr-only' data-i18n='uiLanguage' for='uiLocaleSelect'>Interface Language</label>
+          <select aria-label='Interface Language' class='locale-select' id='uiLocaleSelect' title='Interface Language'>
+            <option selected='selected' value='en'>EN &#183; English</option>
+            <option value='ar'>AR &#183; العربية</option>
+            <option value='zh'>ZH &#183; 中文</option>
+            <option value='hi'>HI &#183; हिन्दी</option>
+            <option value='ru'>RU &#183; Русский</option>
+            <option value='de'>DE &#183; Deutsch</option>
+            <option value='es'>ES &#183; Español</option>
+          </select>
+
+          <button aria-label='Toggle Theme' class='icon-btn' id='themeToggle' title='Toggle Dark/Light Theme' type='button'>
+            <span class='icon-sun'>&#9728;</span>
+            <span class='icon-moon'>&#9790;</span>
+          </button>
+        </div>
+      </header>
+
+      <div class='mobile-switcher' id='mobileSwitcher' role='tablist'>
+        <button aria-selected='true' class='mobile-tab active' data-i18n='editorTab' data-pane='editor' role='tab' type='button'>Editor</button>
+        <button aria-selected='false' class='mobile-tab' data-i18n='previewTab' data-pane='output' role='tab' type='button'>Preview &amp; Output</button>
+      </div>
+
+      <main class='workspace' data-layout='horizontal' id='workspace'>
+        <section aria-label='Code Editor' class='pane editor-pane' id='editorPane'>
+          <div class='pane-bar'>
+            <div class='file-tabs' id='webTabs' role='tablist'>
+              <button aria-selected='true' class='file-tab active' data-file='html' role='tab' type='button'><span class='dot dot-html'/>index.html</button>
+              <button aria-selected='false' class='file-tab' data-file='css' role='tab' type='button'><span class='dot dot-css'/>styles.css</button>
+              <button aria-selected='false' class='file-tab' data-file='js' role='tab' type='button'><span class='dot dot-js'/>script.js</button>
+            </div>
+            <div class='single-file-badge' hidden='hidden' id='singleFileBadge'>
+              <span class='dot' id='singleFileDot'/>
+              <span id='singleFileName'>index.html</span>
+            </div>
+            <div class='pane-tools'>
+              <button class='mini-btn' id='clearBtn' title='Clear Editor' type='button'><span data-i18n='clear'>Clear</span></button>
+            </div>
+          </div>
+          <div class='drop-overlay' hidden='hidden' id='dropOverlay'>
+            <div class='drop-message' data-i18n='dropFileHint'>Drop any code file here to load it</div>
+          </div>
+          <div class='editor-mount' dir='ltr' id='editorMount'>
+            <textarea aria-label='Code Input' id='codeEditor' spellcheck='false'/>
+          </div>
+        </section>
+
+        <div aria-label='Resize panels' aria-orientation='vertical' class='resizer' id='resizer' role='separator' tabindex='0'/>
+
+        <section aria-label='Live Simulator and Output' class='pane output-pane' id='outputPane'>
+          <div class='pane-bar'>
+            <div class='output-title-group'>
+              <span class='output-label' data-i18n='livePreview' id='outputPanelTitle'>Live Preview</span>
+              <span class='runtime-badge' hidden='hidden' id='runtimeBadge'/>
+            </div>
+            <div class='pane-tools'>
+              <div aria-label='Preview Viewport' class='segmented' id='viewportControls' role='group'>
+                <button class='seg-btn active' data-viewport='desktop' title='Desktop (100%)' type='button'>PC</button>
+                <button class='seg-btn' data-viewport='tablet' title='Tablet (768px)' type='button'>Tab</button>
+                <button class='seg-btn' data-viewport='mobile' title='Mobile (375px)' type='button'>Mob</button>
+              </div>
+              <div class='segmented' hidden='hidden' id='markdownControls'>
+                <button class='seg-btn active' data-i18n='rendered' data-md-view='rendered' type='button'>Preview</button>
+                <button class='seg-btn' data-md-view='html' type='button'>HTML</button>
+              </div>
+              <div class='segmented' hidden='hidden' id='tsControls'>
+                <button class='seg-btn active' data-i18n='console' data-ts-view='console' type='button'>Console</button>
+                <button class='seg-btn' data-ts-view='compiled' type='button'>JS</button>
+              </div>
+              <div class='segmented' hidden='hidden' id='svgControls'>
+                <button class='seg-btn' id='svgZoomOut' title='Zoom Out' type='button'>-</button>
+                <span class='seg-label' id='svgZoomLabel'>100%</span>
+                <button class='seg-btn' id='svgZoomIn' title='Zoom In' type='button'>+</button>
+                <button class='seg-btn' id='svgBgToggle' title='Toggle Backdrop' type='button'>BG</button>
+              </div>
+              <button class='mini-btn' id='toggleConsoleBtn' title='Toggle Console' type='button'>
+                <span data-i18n='console'>Console</span>
+                <span class='console-count' hidden='hidden' id='consoleCount'>0</span>
+              </button>
+              <button class='mini-btn' id='fullscreenBtn' title='Fullscreen' type='button'>&#9974;</button>
+            </div>
+          </div>
+
+          <div class='output-body' id='outputBody'>
+            <div class='preview-stage' data-viewport='desktop' id='iframeStage'>
+              <iframe id='previewFrame' sandbox='allow-scripts allow-modals allow-forms allow-popups' title='Live Sandboxed Preview'/>
+            </div>
+            <div class='rich-stage' dir='ltr' hidden='hidden' id='richStage'/>
+            <div class='console-drawer' dir='ltr' hidden='hidden' id='consoleDrawer'>
+              <div class='console-header'>
+                <span class='console-title'>
+                  <span data-i18n='consoleOutput'>Console Output</span>
+                  <span class='exec-time' id='execTime'/>
+                </span>
+                <div class='console-actions'>
+                  <button class='mini-btn' data-i18n='clear' id='clearConsoleBtn' type='button'>Clear</button>
+                  <button aria-label='Close Console' class='mini-btn' id='closeConsoleBtn' type='button'>&#215;</button>
+                </div>
+              </div>
+              <div aria-live='polite' class='console-logs' id='consoleLogs' role='log'/>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class='statusbar' role='status'>
+        <div class='status-left'>
+          <span class='status-item' id='statusCursor'>Ln 1, Col 1</span>
+          <span class='status-item' id='statusLines'>1 lines</span>
+          <span class='status-item' id='statusSize'>0 B</span>
+        </div>
+        <div class='status-right'>
+          <span class='status-item' id='statusValidation'/>
+          <span class='status-item' id='statusLang'>HTML + CSS + JS</span>
+          <span class='status-item status-auto' data-i18n='autoRunOn' id='statusAutoRun'>Auto-Run: ON</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals & Toasts for Workbench -->
+    <div class='modal-backdrop' hidden='hidden' id='shortcutsModal'>
+      <div aria-labelledby='shortcutsModalTitle' aria-modal='true' class='modal' role='dialog'>
+        <div class='modal-header'>
+          <h2 data-i18n='keyboardShortcuts' id='shortcutsModalTitle'>Keyboard Shortcuts</h2>
+          <button aria-label='Close' class='icon-btn' id='closeShortcutsBtn' type='button'>&#215;</button>
+        </div>
+        <div class='modal-body'>
+          <ul class='shortcut-list'>
+            <li><span data-i18n='shortcutRun'>Run / Execute Code</span><kbd>Ctrl + Enter</kbd></li>
+            <li><span data-i18n='shortcutPrettify'>Prettify / Format Code</span><kbd>Ctrl + Shift + F</kbd></li>
+            <li><span data-i18n='shortcutMinify'>Minify Code</span><kbd>Ctrl + Shift + M</kbd></li>
+            <li><span data-i18n='shortcutSave'>Download Current File</span><kbd>Ctrl + S</kbd></li>
+            <li><span data-i18n='shortcutSearch'>Find / Replace in Editor</span><kbd>Ctrl + F</kbd></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class='modal-backdrop' hidden='hidden' id='confirmModal'>
+      <div aria-labelledby='confirmModalTitle' aria-modal='true' class='modal modal-sm' role='dialog'>
+        <div class='modal-header'>
+          <h2 data-i18n='confirmClearTitle' id='confirmModalTitle'>Clear Editor?</h2>
+          <button aria-label='Close' class='icon-btn' id='cancelConfirmX' type='button'>&#215;</button>
+        </div>
+        <div class='modal-body'>
+          <p data-i18n='confirmClearDesc'>This will erase the current code in the active editor tab. You can still press Ctrl+Z to undo.</p>
+          <div class='modal-actions'>
+            <button class='action-btn' data-i18n='cancel' id='cancelConfirmBtn' type='button'>Cancel</button>
+            <button class='action-btn action-danger' data-i18n='clear' id='confirmClearBtn' type='button'>Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div aria-live='polite' class='toast-container' id='toastContainer'/>
+  <b:else/>
+    <!-- Subpages Header (Articles, About, Privacy, Terms, Contact) -->
+    <header class='blogger-header-bar'>
+      <a class='blogger-brand' expr:href='data:blog.homepageUrl'>
+        <span aria-hidden='true' class='brand-mark'>&lt;/&gt;</span>
+        <span><data:blog.title/></span>
+      </a>
+      <nav class='blogger-nav-links'>
+        <a expr:href='data:blog.homepageUrl'>&#8592; Open Code Studio</a>
+      </nav>
+    </header>
+  </b:if>
+
+  <!-- ======================================================================
+       BLOGGER LAYOUT SECTIONS: Official AdSense Gadget Slots + Blog Articles
+       Add AdSense gadgets via Blogger -> Layout after connecting Earnings!
+       ====================================================================== -->
+  <div class='blogger-content-shell'>
+    <!-- Ad Slot 1: Top Banner (Add AdSense Gadget in Blogger Layout) -->
+    <b:section class='blogger-ad-zone' id='ad-top' name='Ad Slot - Top Banner' showaddelement='yes'/>
+
+    <!-- Main Blogger Blog Posts & Static Pages Widget -->
+    <b:section class='blogger-main' id='main' maxwidgets='1' name='Main Blog Content' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+        <b:includable id='main'>
+          <b:if cond='data:view.isMultipleItems'>
+            <h2 class='blog-posts-heading'>Developer Guides &amp; Tutorials</h2>
+            <div class='blog-posts-grid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-card'>
+                  <div class='post-meta'><data:post.date/></div>
+                  <h3 class='post-card-title'>
+                    <a expr:href='data:post.url'><data:post.title/></a>
+                  </h3>
+                  <p class='post-snippet'><b:eval expr='snippet(data:post.body, { length: 160, links: false, linebreaks: false })'/></p>
+                  <a class='post-read-more' expr:href='data:post.url'>Read Article &#8594;</a>
+                </article>
+              </b:loop>
+            </div>
+            <div class='blog-pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a expr:href='data:newerPageUrl'>&#8592; Newer Posts</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a expr:href='data:olderPageUrl'>Older Posts &#8594;</a>
+              </b:if>
+            </div>
+          <b:else/>
+            <b:loop values='data:posts' var='post'>
+              <article class='single-article'>
+                <b:if cond='data:view.isPost'>
+                  <div class='post-meta'><data:post.date/></div>
+                </b:if>
+                <h1><data:post.title/></h1>
+                <div class='article-body'><data:post.body/></div>
+              </article>
+            </b:loop>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <!-- Ad Slot 2: Mid / Post-Article Banner (Add AdSense Gadget in Blogger Layout) -->
+    <b:section class='blogger-ad-zone' id='ad-mid' name='Ad Slot - Mid Content' showaddelement='yes'/>
+  </div>
+
+  <!-- Ad Slot 3: Footer Banner -->
+  <b:section class='blogger-ad-zone' id='ad-footer' name='Ad Slot - Bottom Banner' showaddelement='yes'/>
+
+  <!-- Footer with Official Blogger Pages Widget (About, Privacy, Terms, Contact) -->
+  <footer class='blogger-footer'>
+    <div class='blogger-footer-inner'>
+      <div>
+        <strong><data:blog.title/></strong>
+        <div class='post-meta'>&#169; 2026 <data:blog.title/> &#183; Multi-Language Code Formatter &amp; Simulator</div>
+      </div>
+      <b:section class='blogger-footer-links' id='footer-pages' name='Footer Pages Menu' showaddelement='yes'>
+        <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='2'>
+          <b:includable id='main'>
+            <ul>
+              <b:loop values='data:links' var='link'>
+                <li><a expr:href='data:link.href'><data:link.title/></a></li>
+              </b:loop>
+            </ul>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+  </footer>
+
+  <!-- Load Studio Scripts only on Homepage -->
+  <b:if cond='data:view.isHomepage'>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/brace-fold.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-html.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js'/>
+    <script src='https://xamjadx.github.io/Html-Prettify/js/i18n.js'/>
+    <script src='https://xamjadx.github.io/Html-Prettify/js/examples.js'/>
+    <script src='https://xamjadx.github.io/Html-Prettify/js/formatters.js'/>
+    <script src='https://xamjadx.github.io/Html-Prettify/js/runners.js'/>
+    <script src='https://xamjadx.github.io/Html-Prettify/js/app.js'/>
+  </b:if>
+</body>
+</html>
