@@ -1,0 +1,12 @@
+{
+  "name": "html-prettify-studio",
+  "version": "2.1.0",
+  "description": "Multi-language code formatter, safe minifier, and live browser simulator built for Google Cloud Run and AdSense.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

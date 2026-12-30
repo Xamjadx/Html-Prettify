@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — HTML Prettify Studio</title>
+    <meta name="description" content="Contact the HTML Prettify Studio team for support, bug reports, language requests, or privacy inquiries.">
+    <!-- ADSENSE_HEAD_PLACEHOLDER -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header class="page-nav">
+        <a href="/" class="brand">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-title">HTML Prettify <span class="brand-edition">Studio</span></span>
+        </a>
+        <nav class="page-nav-links" aria-label="Main Navigation">
+            <a href="/">Workbench</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-meta">GET IN TOUCH</div>
+        <h1>Contact Us</h1>
+        <p>Questions, bug reports, feature suggestions, or privacy inquiries? Reach us directly via GitHub Issues or send a message using the form below.</p>
+
+        <div class="doc-callout">
+            <p style="margin:0;"><strong>GitHub Repository:</strong> <a href="https://github.com/Xamjadx/Html-Prettify/issues" target="_blank" rel="noopener noreferrer">github.com/Xamjadx/Html-Prettify/issues</a><br>
+            <strong>Email:</strong> <a href="mailto:amjad.pro.use@gmail.com">amjad.pro.use@gmail.com</a></p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <div class="form-field">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" required placeholder="Your name">
+            </div>
+            <div class="form-field">
+                <label for="contactTopic">Topic</label>
+                <select id="contactTopic">
+                    <option value="Feature Request">Feature Request / New Language</option>
+                    <option value="Bug Report">Bug Report</option>
+                    <option value="Privacy / AdSense">Privacy / AdSense Inquiry</option>
+                    <option value="General">General Question</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="contactMsg">Message</label>
+                <textarea id="contactMsg" rows="5" required placeholder="How can we help?"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="action-btn action-run">Open Email Draft</button>
+            </div>
+            <div class="form-status" id="contactStatus" aria-live="polite"></div>
+        </form>
+    </main>
+
+    <footer class="site-footer" style="margin:0;">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>HTML Prettify Studio</strong>
+                <p>Fast, client-side multi-language code formatter, minifier, and live simulator.</p>
+            </div>
+            <nav class="footer-nav">
+                <a href="/">Workbench</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+        <div class="footer-copy"><span>&copy; 2026 HTML Prettify Studio. All rights reserved.</span></div>
+    </footer>
+
+    <script>
+        try {
+            const saved = JSON.parse(localStorage.getItem('html_prettify_studio_v2') || '{}');
+            if (saved.settings && saved.settings.theme) {
+                document.documentElement.setAttribute('data-theme', saved.settings.theme);
+            }
+        } catch (e) {}
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const topic = document.getElementById('contactTopic').value;
+            const msg = document.getElementById('contactMsg').value.trim();
+            const subject = encodeURIComponent(`[HTML Prettify Studio] ${topic} — ${name}`);
+            const body = encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${msg}`);
+            document.getElementById('contactStatus').textContent = 'Opening your email client...';
+            window.location.href = `mailto:amjad.pro.use@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
