@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Prettify Studio — Multi-Language Code Formatter & Live Simulator</title>
+    <meta name="description" content="Format, minify, and run HTML, CSS, JavaScript, TypeScript, Python, SQL, Markdown, JSON, and SVG directly in your browser with a secure live preview and integrated console.">
+
+    <!-- Fonts: Inter, IBM Plex Sans Arabic, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CodeMirror 5 Core & Themes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b22'/%3E%3Cpath d='M11 10L5 16l6 6M21 10l6 6-6 6M18 8l-4 16' stroke='%232f81f7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="workbench" id="workbench">
+        <!-- Top Header / Navigation Bar -->
+        <header class="topbar" role="banner">
+            <div class="topbar-left">
+                <div class="brand" aria-label="HTML Prettify Studio">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                            <line x1="14" y1="4" x2="10" y2="20"></line>
+                        </svg>
+                    </span>
+                    <h1 class="brand-title">HTML Prettify <span class="brand-edition">Studio</span></h1>
+                </div>
+
+                <div class="divider-v" aria-hidden="true"></div>
+
+                <!-- Language Selector -->
+                <div class="lang-selector-wrap">
+                    <label for="languageSelect" class="sr-only" data-i18n="selectLanguage">Language</label>
+                    <select id="languageSelect" class="lang-select" aria-label="Programming Language">
+                        <option value="web">Web Studio (HTML + CSS + JS)</option>
+                        <option value="html">HTML (Single File)</option>
+                        <option value="javascript">JavaScript (ES6+)</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="css">CSS Playground</option>
+                        <option value="python">Python 3 (Pyodide)</option>
+                        <option value="sql">SQL (SQLite)</option>
+                        <option value="markdown">Markdown</option>
+                        <option value="json">JSON Inspector</option>
+                        <option value="svg">SVG Studio</option>
+                    </select>
+                </div>
+
+                <!-- Quick Templates Dropdown -->
+                <div class="template-wrap">
+                    <label for="templateSelect" class="sr-only" data-i18n="templates">Templates</label>
+                    <select id="templateSelect" class="template-select" aria-label="Starter Templates">
+                        <!-- Populated dynamically per language -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <!-- Primary Actions -->
+                <button type="button" class="action-btn action-run" id="runBtn" title="Run (Ctrl+Enter)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span data-i18n="run">Run</span>
+                </button>
+                <button type="button" class="action-btn action-prettify" id="formatBtn" title="Prettify (Ctrl+Shift+F)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>
+                    <span data-i18n="prettify">Prettify</span>
+                </button>
+                <button type="button" class="action-btn" id="minifyBtn" title="Minify (Ctrl+Shift+M)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <span data-i18n="minify">Minify</span>
+                </button>
+            </div>
+
+            <div class="topbar-right">
+                <button type="button" class="icon-btn" id="copyBtn" title="Copy Code" aria-label="Copy Code">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="importBtn" title="Import File" aria-label="Import File">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+                <input type="file" id="fileInput" class="sr-only" accept=".html,.htm,.css,.js,.mjs,.ts,.py,.sql,.md,.markdown,.json,.svg,.xml,.txt">
+                <button type="button" class="icon-btn" id="downloadBtn" title="Download File (Ctrl+S)" aria-label="Download File">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="shareBtn" title="Copy Share Link" aria-label="Copy Share Link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+
+                <div class="divider-v" aria-hidden="true"></div>
+
+                <!-- Settings Popover Trigger -->
+                <div class="popover-anchor">
+                    <button type="button" class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings" aria-expanded="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <div class="popover" id="settingsPopover" role="dialog" aria-label="Editor Settings" hidden>
+                        <div class="popover-title" data-i18n="editorSettings">Editor Settings</div>
+                        <label class="setting-row">
+                            <span data-i18n="autoRun">Auto-Run on Edit</span>
+                            <input type="checkbox" id="autoRunToggle" checked>
+                        </label>
+                        <label class="setting-row">
+                            <span data-i18n="wordWrap">Word Wrap</span>
+                            <input type="checkbox" id="wordWrapToggle">
+                        </label>
+                        <div class="setting-row">
+                            <span data-i18n="indentSize">Indent Size</span>
+                            <select id="indentSelect" class="mini-select">
+                                <option value="2">2 spaces</option>
+                                <option value="4" selected>4 spaces</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <span data-i18n="fontSize">Font Size</span>
+                            <select id="fontSizeSelect" class="mini-select">
+                                <option value="13">13px</option>
+                                <option value="14" selected>14px</option>
+                                <option value="16">16px</option>
+                                <option value="18">18px</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <span data-i18n="layout">Layout</span>
+                            <select id="layoutSelect" class="mini-select">
+                                <option value="horizontal" data-i18n="layoutSplit">Split</option>
+                                <option value="vertical" data-i18n="layoutStacked">Stacked</option>
+                            </select>
+                        </div>
+                        <hr class="popover-sep">
+                        <button type="button" class="popover-action-btn" id="shortcutsBtn">
+                            <span data-i18n="keyboardShortcuts">Keyboard Shortcuts</span>
+                            <kbd>?</kbd>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Locale Toggle (AR/EN) -->
+                <button type="button" class="pill-toggle" id="localeToggle" title="Switch Language (AR / EN)">عربي</button>
+
+                <!-- Theme Toggle -->
+                <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Panel Switcher (visible < 900px) -->
+        <div class="mobile-switcher" id="mobileSwitcher" role="tablist">
+            <button type="button" class="mobile-tab active" data-pane="editor" role="tab" aria-selected="true" data-i18n="editorTab">Editor</button>
+            <button type="button" class="mobile-tab" data-pane="output" role="tab" aria-selected="false" data-i18n="previewTab">Preview & Output</button>
+        </div>
+
+        <!-- Main Split Workspace -->
+        <main class="workspace" id="workspace" data-layout="horizontal">
+            <!-- Editor Pane -->
+            <section class="pane editor-pane" id="editorPane" aria-label="Code Editor">
+                <div class="pane-bar">
+                    <!-- Web Studio Multi-file Tabs (shown only in "web" mode) -->
+                    <div class="file-tabs" id="webTabs" role="tablist">
+                        <button type="button" class="file-tab active" data-file="html" role="tab" aria-selected="true">
+                            <span class="dot dot-html"></span>index.html
+                        </button>
+                        <button type="button" class="file-tab" data-file="css" role="tab" aria-selected="false">
+                            <span class="dot dot-css"></span>styles.css
+                        </button>
+                        <button type="button" class="file-tab" data-file="js" role="tab" aria-selected="false">
+                            <span class="dot dot-js"></span>script.js
+                        </button>
+                    </div>
+
+                    <!-- Single File Badge (shown for all non-web-studio languages) -->
+                    <div class="single-file-badge" id="singleFileBadge" hidden>
+                        <span class="dot" id="singleFileDot"></span>
+                        <span id="singleFileName">index.html</span>
+                    </div>
+
+                    <div class="pane-tools">
+                        <button type="button" class="mini-btn" id="clearBtn" title="Clear Editor">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                            <span data-i18n="clear">Clear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drag-and-drop overlay -->
+                <div class="drop-overlay" id="dropOverlay" hidden>
+                    <div class="drop-message" data-i18n="dropFileHint">Drop any code file here to load it</div>
+                </div>
+
+                <!-- CodeMirror Mount (always LTR for code readability) -->
+                <div class="editor-mount" id="editorMount" dir="ltr">
+                    <textarea id="codeEditor" spellcheck="false" aria-label="Code Input"></textarea>
+                </div>
+            </section>
+
+            <!-- Resizable Divider -->
+            <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize panels" tabindex="0"></div>
+
+            <!-- Output / Preview Pane -->
+            <section class="pane output-pane" id="outputPane" aria-label="Live Simulator and Output">
+                <div class="pane-bar">
+                    <div class="output-title-group">
+                        <span class="output-label" id="outputPanelTitle" data-i18n="livePreview">Live Preview</span>
+                        <span class="runtime-badge" id="runtimeBadge" hidden></span>
+                    </div>
+
+                    <!-- Contextual Output Controls -->
+                    <div class="pane-tools">
+                        <!-- Viewport Switcher (HTML / Web / CSS) -->
+                        <div class="segmented" id="viewportControls" role="group" aria-label="Preview Viewport">
+                            <button type="button" class="seg-btn active" data-viewport="desktop" title="Desktop (100%)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </button>
+                            <button type="button" class="seg-btn" data-viewport="tablet" title="Tablet (768px)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </button>
+                            <button type="button" class="seg-btn" data-viewport="mobile" title="Mobile (375px)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Markdown Mode Switcher (Preview vs Raw HTML) -->
+                        <div class="segmented" id="markdownControls" hidden>
+                            <button type="button" class="seg-btn active" data-md-view="rendered" data-i18n="rendered">Preview</button>
+                            <button type="button" class="seg-btn" data-md-view="html">HTML</button>
+                        </div>
+
+                        <!-- TypeScript Mode Switcher (Console vs Compiled JS) -->
+                        <div class="segmented" id="tsControls" hidden>
+                            <button type="button" class="seg-btn active" data-ts-view="console" data-i18n="console">Console</button>
+                            <button type="button" class="seg-btn" data-ts-view="compiled">JS</button>
+                        </div>
+
+                        <!-- SVG Zoom & Backdrop Controls -->
+                        <div class="segmented" id="svgControls" hidden>
+                            <button type="button" class="seg-btn" id="svgZoomOut" title="Zoom Out">−</button>
+                            <span class="seg-label" id="svgZoomLabel">100%</span>
+                            <button type="button" class="seg-btn" id="svgZoomIn" title="Zoom In">+</button>
+                            <button type="button" class="seg-btn" id="svgBgToggle" title="Toggle Backdrop">BG</button>
+                        </div>
+
+                        <button type="button" class="mini-btn" id="toggleConsoleBtn" title="Toggle Console">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            <span data-i18n="console">Console</span>
+                            <span class="console-count" id="consoleCount" hidden>0</span>
+                        </button>
+
+                        <button type="button" class="mini-btn" id="fullscreenBtn" title="Fullscreen (F11)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Stage Body -->
+                <div class="output-body" id="outputBody">
+                    <!-- 1. Sandboxed Iframe Stage (HTML, Web Studio, CSS, JS isolated runner) -->
+                    <div class="preview-stage" id="iframeStage" data-viewport="desktop">
+                        <iframe id="previewFrame" title="Live Sandboxed Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
+                    </div>
+
+                    <!-- 2. Rich Custom Output Stage (Markdown, JSON Tree, SVG, SQL Tables, TS Compiled, Python/JS Terminal) -->
+                    <div class="rich-stage" id="richStage" hidden dir="ltr"></div>
+
+                    <!-- 3. Integrated Console Drawer (for Web/HTML/JS/TS/Python) -->
+                    <div class="console-drawer" id="consoleDrawer" hidden dir="ltr">
+                        <div class="console-header">
+                            <span class="console-title">
+                                <span data-i18n="consoleOutput">Console Output</span>
+                                <span class="exec-time" id="execTime"></span>
+                            </span>
+                            <div class="console-actions">
+                                <button type="button" class="mini-btn" id="clearConsoleBtn" data-i18n="clear">Clear</button>
+                                <button type="button" class="mini-btn" id="closeConsoleBtn" aria-label="Close Console">×</button>
+                            </div>
+                        </div>
+                        <div class="console-logs" id="consoleLogs" role="log" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Compact Status Bar -->
+        <footer class="statusbar" role="contentinfo">
+            <div class="status-left">
+                <span class="status-item" id="statusCursor">Ln 1, Col 1</span>
+                <span class="status-item" id="statusLines">1 lines</span>
+                <span class="status-item" id="statusSize">0 B</span>
+            </div>
+            <div class="status-right">
+                <span class="status-item" id="statusValidation"></span>
+                <span class="status-item" id="statusLang">HTML + CSS + JS</span>
+                <span class="status-item status-auto" id="statusAutoRun" data-i18n="autoRunOn">Auto-Run: ON</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Shortcuts Modal -->
+    <div class="modal-backdrop" id="shortcutsModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+            <div class="modal-header">
+                <h2 id="shortcutsModalTitle" data-i18n="keyboardShortcuts">Keyboard Shortcuts</h2>
+                <button type="button" class="icon-btn" id="closeShortcutsBtn" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <ul class="shortcut-list">
+                    <li><span data-i18n="shortcutRun">Run / Execute Code</span><kbd>Ctrl + Enter</kbd></li>
+                    <li><span data-i18n="shortcutPrettify">Prettify / Format Code</span><kbd>Ctrl + Shift + F</kbd></li>
+                    <li><span data-i18n="shortcutMinify">Minify Code</span><kbd>Ctrl + Shift + M</kbd></li>
+                    <li><span data-i18n="shortcutSave">Download Current File</span><kbd>Ctrl + S</kbd></li>
+                    <li><span data-i18n="shortcutSearch">Find / Replace in Editor</span><kbd>Ctrl + F</kbd></li>
+                    <li><span data-i18n="shortcutIndent">Indent / Outdent Line</span><kbd>Tab / Shift + Tab</kbd></li>
+                    <li><span data-i18n="shortcutComment">Toggle Line Comment</span><kbd>Ctrl + /</kbd></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmModal" hidden>
+        <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+            <div class="modal-header">
+                <h2 id="confirmModalTitle" data-i18n="confirmClearTitle">Clear Editor?</h2>
+                <button type="button" class="icon-btn" id="cancelConfirmX" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <p data-i18n="confirmClearDesc">This will erase the current code in the active editor tab. You can still press Ctrl+Z to undo.</p>
+                <div class="modal-actions">
+                    <button type="button" class="action-btn" id="cancelConfirmBtn" data-i18n="cancel">Cancel</button>
+                    <button type="button" class="action-btn action-danger" id="confirmClearBtn" data-i18n="clear">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- External Core Libraries (cdnjs) -->
+    <!-- CodeMirror 5 + Modes & Addons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/brace-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+
+    <!-- JS-Beautify (HTML, CSS, JS) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-html.min.js"></script>
+
+    <!-- Markdown & Sanitizer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"></script>
+
+    <!-- App Modules -->
+    <script src="js/i18n.js"></script>
+    <script src="js/examples.js"></script>
+    <script src="js/formatters.js"></script>
+    <script src="js/runners.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
