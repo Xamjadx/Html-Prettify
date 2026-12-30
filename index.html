@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Prettify Studio — Multi-Language Code Formatter & Live Simulator</title>
-    <meta name="description" content="Format, minify, and run HTML, CSS, JavaScript, TypeScript, Python, SQL, Markdown, JSON, and SVG directly in your browser with a secure live preview and integrated console.">
+    <title>HTML Prettify Studio — Multi-Language Code Formatter, Minifier & Live Simulator</title>
+    <meta name="description" content="Format, minify, and run HTML, CSS, JavaScript, TypeScript, Python 3, SQL (SQLite), Markdown, JSON, and SVG directly in your browser with a secure live preview and integrated console.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="HTML Prettify Studio — Multi-Language Code Formatter & Live Simulator">
+    <meta property="og:description" content="Free client-side workbench to prettify, safely minify, and execute 10 programming languages directly in your browser.">
+    <meta property="og:type" content="website">
+
+    <!-- ADSENSE_HEAD_PLACEHOLDER -->
 
     <!-- Fonts: Inter, IBM Plex Sans Arabic, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- CodeMirror 5 Core & Themes -->
+    <!-- CodeMirror 5 Core & Addons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css">
@@ -23,11 +29,12 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161b22'/%3E%3Cpath d='M11 10L5 16l6 6M21 10l6 6-6 6M18 8l-4 16' stroke='%232f81f7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
+    <!-- Full-Viewport Interactive Developer Workbench -->
     <div class="workbench" id="workbench">
         <!-- Top Header / Navigation Bar -->
         <header class="topbar" role="banner">
             <div class="topbar-left">
-                <div class="brand" aria-label="HTML Prettify Studio">
+                <a href="/" class="brand" aria-label="HTML Prettify Studio Home">
                     <span class="brand-mark" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="16 18 22 12 16 6"></polyline>
@@ -36,13 +43,13 @@
                         </svg>
                     </span>
                     <h1 class="brand-title">HTML Prettify <span class="brand-edition">Studio</span></h1>
-                </div>
+                </a>
 
                 <div class="divider-v" aria-hidden="true"></div>
 
-                <!-- Language Selector -->
+                <!-- Programming Language Selector -->
                 <div class="lang-selector-wrap">
-                    <label for="languageSelect" class="sr-only" data-i18n="selectLanguage">Language</label>
+                    <label for="languageSelect" class="sr-only" data-i18n="selectLanguage">Programming Language</label>
                     <select id="languageSelect" class="lang-select" aria-label="Programming Language">
                         <option value="web">Web Studio (HTML + CSS + JS)</option>
                         <option value="html">HTML (Single File)</option>
@@ -60,9 +67,7 @@
                 <!-- Quick Templates Dropdown -->
                 <div class="template-wrap">
                     <label for="templateSelect" class="sr-only" data-i18n="templates">Templates</label>
-                    <select id="templateSelect" class="template-select" aria-label="Starter Templates">
-                        <!-- Populated dynamically per language -->
-                    </select>
+                    <select id="templateSelect" class="template-select" aria-label="Starter Templates"></select>
                 </div>
             </div>
 
@@ -145,8 +150,17 @@
                     </div>
                 </div>
 
-                <!-- Locale Toggle (AR/EN) -->
-                <button type="button" class="pill-toggle" id="localeToggle" title="Switch Language (AR / EN)">عربي</button>
+                <!-- 7-Language UI Selector (Default: English) -->
+                <label for="uiLocaleSelect" class="sr-only" data-i18n="uiLanguage">Interface Language</label>
+                <select id="uiLocaleSelect" class="locale-select" aria-label="Interface Language" title="Interface Language">
+                    <option value="en" selected>EN · English</option>
+                    <option value="ar">AR · العربية</option>
+                    <option value="zh">ZH · 中文</option>
+                    <option value="hi">HI · हिन्दी</option>
+                    <option value="ru">RU · Русский</option>
+                    <option value="de">DE · Deutsch</option>
+                    <option value="es">ES · Español</option>
+                </select>
 
                 <!-- Theme Toggle -->
                 <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
@@ -167,7 +181,6 @@
             <!-- Editor Pane -->
             <section class="pane editor-pane" id="editorPane" aria-label="Code Editor">
                 <div class="pane-bar">
-                    <!-- Web Studio Multi-file Tabs (shown only in "web" mode) -->
                     <div class="file-tabs" id="webTabs" role="tablist">
                         <button type="button" class="file-tab active" data-file="html" role="tab" aria-selected="true">
                             <span class="dot dot-html"></span>index.html
@@ -180,7 +193,6 @@
                         </button>
                     </div>
 
-                    <!-- Single File Badge (shown for all non-web-studio languages) -->
                     <div class="single-file-badge" id="singleFileBadge" hidden>
                         <span class="dot" id="singleFileDot"></span>
                         <span id="singleFileName">index.html</span>
@@ -194,12 +206,10 @@
                     </div>
                 </div>
 
-                <!-- Drag-and-drop overlay -->
                 <div class="drop-overlay" id="dropOverlay" hidden>
                     <div class="drop-message" data-i18n="dropFileHint">Drop any code file here to load it</div>
                 </div>
 
-                <!-- CodeMirror Mount (always LTR for code readability) -->
                 <div class="editor-mount" id="editorMount" dir="ltr">
                     <textarea id="codeEditor" spellcheck="false" aria-label="Code Input"></textarea>
                 </div>
@@ -216,9 +226,7 @@
                         <span class="runtime-badge" id="runtimeBadge" hidden></span>
                     </div>
 
-                    <!-- Contextual Output Controls -->
                     <div class="pane-tools">
-                        <!-- Viewport Switcher (HTML / Web / CSS) -->
                         <div class="segmented" id="viewportControls" role="group" aria-label="Preview Viewport">
                             <button type="button" class="seg-btn active" data-viewport="desktop" title="Desktop (100%)">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -231,19 +239,16 @@
                             </button>
                         </div>
 
-                        <!-- Markdown Mode Switcher (Preview vs Raw HTML) -->
                         <div class="segmented" id="markdownControls" hidden>
                             <button type="button" class="seg-btn active" data-md-view="rendered" data-i18n="rendered">Preview</button>
                             <button type="button" class="seg-btn" data-md-view="html">HTML</button>
                         </div>
 
-                        <!-- TypeScript Mode Switcher (Console vs Compiled JS) -->
                         <div class="segmented" id="tsControls" hidden>
                             <button type="button" class="seg-btn active" data-ts-view="console" data-i18n="console">Console</button>
                             <button type="button" class="seg-btn" data-ts-view="compiled">JS</button>
                         </div>
 
-                        <!-- SVG Zoom & Backdrop Controls -->
                         <div class="segmented" id="svgControls" hidden>
                             <button type="button" class="seg-btn" id="svgZoomOut" title="Zoom Out">−</button>
                             <span class="seg-label" id="svgZoomLabel">100%</span>
@@ -263,17 +268,13 @@
                     </div>
                 </div>
 
-                <!-- Output Stage Body -->
                 <div class="output-body" id="outputBody">
-                    <!-- 1. Sandboxed Iframe Stage (HTML, Web Studio, CSS, JS isolated runner) -->
                     <div class="preview-stage" id="iframeStage" data-viewport="desktop">
                         <iframe id="previewFrame" title="Live Sandboxed Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
                     </div>
 
-                    <!-- 2. Rich Custom Output Stage (Markdown, JSON Tree, SVG, SQL Tables, TS Compiled, Python/JS Terminal) -->
                     <div class="rich-stage" id="richStage" hidden dir="ltr"></div>
 
-                    <!-- 3. Integrated Console Drawer (for Web/HTML/JS/TS/Python) -->
                     <div class="console-drawer" id="consoleDrawer" hidden dir="ltr">
                         <div class="console-header">
                             <span class="console-title">
@@ -292,7 +293,7 @@
         </main>
 
         <!-- Compact Status Bar -->
-        <footer class="statusbar" role="contentinfo">
+        <div class="statusbar" role="status">
             <div class="status-left">
                 <span class="status-item" id="statusCursor">Ln 1, Col 1</span>
                 <span class="status-item" id="statusLines">1 lines</span>
@@ -303,7 +304,211 @@
                 <span class="status-item" id="statusLang">HTML + CSS + JS</span>
                 <span class="status-item status-auto" id="statusAutoRun" data-i18n="autoRunOn">Auto-Run: ON</span>
             </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         Below-the-Fold AdSense-Compliant Editorial Content, Ad Slots & Footer
+         ====================================================================== -->
+    <div class="editorial-shell">
+        <!-- Ad Slot #1: Clean Top Horizontal Banner (well separated from interactive editor controls) -->
+        <aside class="ad-section" aria-label="Advertisement">
+            <div class="ad-caption" data-i18n="adLabel">Advertisement</div>
+            <div class="ad-slot ad-slot-banner" data-ad-position="top"></div>
+        </aside>
+
+        <!-- High-Value Technical Documentation & Developer Guides -->
+        <section class="guides-section" id="guides" aria-labelledby="guidesTitle">
+            <header class="section-header">
+                <h2 id="guidesTitle" data-i18n="guidesHeading">Developer Guide &amp; Multi-Language Reference</h2>
+                <p data-i18n="guidesSubheading">Everything you need to know about formatting, safe minification, WebAssembly code execution, and privacy-first browser sandboxing.</p>
+            </header>
+
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <h3>1. Clean Formatting Across Web &amp; Backend Languages</h3>
+                    <p>Consistent indentation and predictable syntax structure dramatically cut down debugging time and pull-request friction. HTML Prettify Studio formats HTML, CSS, JavaScript, TypeScript, JSON, SQL, SVG, Python, and Markdown directly in memory using configurable 2-space or 4-space indentation.</p>
+                    <p>For HTML documents that combine embedded <code>&lt;style&gt;</code> and <code>&lt;script&gt;</code> blocks, the formatter aligns nested markup cleanly without altering inline text nodes or breaking attribute quoting.</p>
+                </article>
+
+                <article class="guide-card">
+                    <h3>2. Why Safe Tokenizer-Aware Minification Matters</h3>
+                    <p>Many lightweight online HTML minifiers rely on naive regular expressions that strip every newline character globally. That approach silently corrupts inline JavaScript whenever a single-line <code>// comment</code> appears, because removing the line break comments out all remaining code in the script block.</p>
+                    <p>Our built-in minifier uses a state-aware tokenizer: it isolates <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, and <code>&lt;textarea&gt;</code> elements, preserves string and template literals, safely strips comments before collapsing whitespace, and respects indentation-sensitive languages such as Python and Markdown.</p>
+                </article>
+
+                <article class="guide-card">
+                    <h3>3. Real Python 3 &amp; SQLite Execution via WebAssembly</h3>
+                    <p>Instead of shipping your source code to a remote server for compilation, HTML Prettify Studio runs Python 3 through <strong>Pyodide</strong> and SQLite 3 through <strong>sql.js</strong> directly inside your browser's WebAssembly engine.</p>
+                    <p>Every SQL execution starts with a fresh in-memory database so you can iterate rapidly on <code>CREATE TABLE</code>, <code>JOIN</code>, and analytical <code>GROUP BY</code> queries without stale schema conflicts. TypeScript files are transpiled on the fly with the official TypeScript compiler so you can inspect both console output and emitted ES2020 JavaScript.</p>
+                </article>
+
+                <article class="guide-card">
+                    <h3>4. Strict Iframe Sandboxing &amp; Client-Side Privacy</h3>
+                    <p>HTML, CSS, and JavaScript previews render inside an isolated <code>&lt;iframe sandbox="allow-scripts allow-modals allow-forms allow-popups"&gt;</code> element without <code>allow-same-origin</code>. That prevents untrusted snippets from accessing parent cookies, localStorage, or DOM internals while still streaming live console logs via <code>postMessage</code>.</p>
+                    <p>Your code remains strictly on your device. Auto-save uses browser <code>localStorage</code>, and shareable links encode snippets locally in the URL fragment (<code>#share=...</code>) which is never transmitted to backend servers.</p>
+                </article>
+            </div>
+
+            <!-- Supported Languages Reference Matrix -->
+            <div class="matrix-block">
+                <h3>Supported Languages &amp; Runtime Capabilities</h3>
+                <div class="table-scroll">
+                    <table class="ref-table">
+                        <thead>
+                            <tr>
+                                <th>Language / Mode</th>
+                                <th>Prettify (Format)</th>
+                                <th>Safe Minify</th>
+                                <th>Execution / Inspector Engine</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Web Studio (HTML+CSS+JS)</strong></td>
+                                <td>Per-tab JS-Beautify</td>
+                                <td>Tokenizer-safe HTML/CSS/JS</td>
+                                <td>Sandboxed Live Preview + Viewport Switcher + Console</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HTML (Single File)</strong></td>
+                                <td>JS-Beautify HTML</td>
+                                <td>Preserves scripts &amp; <code>&lt;pre&gt;</code></td>
+                                <td>Sandboxed Live Preview + Console</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JavaScript (ES6+)</strong></td>
+                                <td>JS-Beautify JS</td>
+                                <td>Comment &amp; literal safe</td>
+                                <td>Isolated Sandboxed Runner + Timing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TypeScript</strong></td>
+                                <td>JS-Beautify</td>
+                                <td>Tokenizer-safe</td>
+                                <td>TypeScript 5 Transpiler + Live Console + JS Output</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CSS Playground</strong></td>
+                                <td>JS-Beautify CSS</td>
+                                <td>Preserves strings &amp; <code>calc()</code></td>
+                                <td>Live Interactive Component Stage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Python 3</strong></td>
+                                <td>Indentation &amp; whitespace normalizer</td>
+                                <td>Safe blank-line cleanup</td>
+                                <td>Pyodide WebAssembly Python 3 Runtime</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SQL (SQLite)</strong></td>
+                                <td>Keyword &amp; clause formatter</td>
+                                <td>Comment-safe single-line</td>
+                                <td>sql.js WebAssembly SQLite 3 + Result Tables</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Markdown</strong></td>
+                                <td>Heading &amp; fence-safe cleaner</td>
+                                <td>Safe cleanup</td>
+                                <td>GFM Renderer (DOMPurify sanitized) + Raw HTML</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JSON</strong></td>
+                                <td>Native JSON pretty-printer</td>
+                                <td>Strict RFC 8259 minify</td>
+                                <td>Validator + Stats + Collapsible Tree Inspector</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SVG</strong></td>
+                                <td>XML/HTML beautifier</td>
+                                <td>Safe markup compression</td>
+                                <td>Sanitized Vector Canvas + Zoom + Backdrop Toggle</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Slot #2: Mid-Content Responsive In-Article Unit -->
+        <aside class="ad-section" aria-label="Advertisement">
+            <div class="ad-caption" data-i18n="adLabel">Advertisement</div>
+            <div class="ad-slot ad-slot-article" data-ad-position="mid"></div>
+        </aside>
+
+        <!-- Frequently Asked Questions -->
+        <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+            <header class="section-header">
+                <h2 id="faqTitle" data-i18n="faqHeading">Frequently Asked Questions</h2>
+            </header>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Is my code uploaded to a server when I format or run it?</summary>
+                    <p>No. Every formatter, minifier, Markdown renderer, JSON tree inspector, TypeScript compiler, Python 3 WebAssembly engine, and SQLite database runs 100% locally inside your web browser. Your source code is never sent to or stored on our servers.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does Python 3 take a few seconds on the first run?</summary>
+                    <p>HTML Prettify Studio loads the Pyodide WebAssembly runtime on demand only when you execute Python code, keeping initial page load instant for HTML, CSS, JavaScript, JSON, and Markdown users. After the first execution, the runtime stays cached in memory for near-instant subsequent runs.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How can I share a code snippet with a teammate?</summary>
+                    <p>Click the Share icon in the top toolbar to encode your active language and code directly into a URL hash (<code>#share=...</code>). Anyone who opens that link sees the exact snippet loaded into their workbench immediately.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I import local files from my computer?</summary>
+                    <p>Yes. Click the Upload button in the toolbar or drag and drop any <code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.ts</code>, <code>.py</code>, <code>.sql</code>, <code>.md</code>, <code>.json</code>, or <code>.svg</code> file directly onto the editor pane. The workbench automatically detects the file extension and switches to the matching language mode.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which interface languages are supported?</summary>
+                    <p>English is the default interface language, and you can switch seamlessly at any time between English, Arabic (with full right-to-left layout support), Chinese, Hindi, Russian, German, and Spanish using the language selector in the top bar. Code editors and console logs always remain left-to-right for readability.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How is HTML Prettify Studio funded?</summary>
+                    <p>HTML Prettify Studio is completely free to use with no account required. Non-intrusive Google AdSense placements located outside the active coding area help cover hosting and maintenance costs while keeping the workspace clean and fast.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Ad Slot #3: Bottom Responsive Banner -->
+        <aside class="ad-section" aria-label="Advertisement">
+            <div class="ad-caption" data-i18n="adLabel">Advertisement</div>
+            <div class="ad-slot ad-slot-banner" data-ad-position="bottom"></div>
+        </aside>
+
+        <!-- Site Footer with Required Legal & Trust Navigation -->
+        <footer class="site-footer" role="contentinfo">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <strong>HTML Prettify Studio</strong>
+                    <p data-i18n="footerTagline">Fast, client-side multi-language code formatter, minifier, and live simulator.</p>
+                </div>
+                <nav class="footer-nav" aria-label="Site Legal and Info Links">
+                    <a href="#guides" data-i18n="navGuides">Developer Guides</a>
+                    <a href="about.html" data-i18n="navAbout">About</a>
+                    <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+                    <a href="terms.html" data-i18n="navTerms">Terms of Service</a>
+                    <a href="contact.html" data-i18n="navContact">Contact</a>
+                </nav>
+            </div>
+            <div class="footer-copy">
+                <span>&copy; 2026 HTML Prettify Studio. All rights reserved.</span>
+            </div>
         </footer>
+    </div>
+
+    <!-- GDPR / AdSense Cookie Consent Bar -->
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Consent" hidden>
+        <div class="cookie-content">
+            <p>
+                <span data-i18n="cookieMessage">We use local storage for editor preferences and Google AdSense cookies to support this free developer tool.</span>
+                <a href="privacy.html" data-i18n="cookieLearnMore">Privacy Policy</a>
+            </p>
+            <div class="cookie-actions">
+                <button type="button" class="action-btn" id="cookieEssentialBtn" data-i18n="cookieEssential">Essential Only</button>
+                <button type="button" class="action-btn action-run" id="cookieAcceptBtn" data-i18n="cookieAccept">Accept All</button>
+            </div>
+        </div>
     </div>
 
     <!-- Shortcuts Modal -->
@@ -348,7 +553,6 @@
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <!-- External Core Libraries (cdnjs) -->
-    <!-- CodeMirror 5 + Modes & Addons -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
@@ -381,6 +585,7 @@
 
     <!-- App Modules -->
     <script src="js/i18n.js"></script>
+    <script src="js/adsense.js"></script>
     <script src="js/examples.js"></script>
     <script src="js/formatters.js"></script>
     <script src="js/runners.js"></script>

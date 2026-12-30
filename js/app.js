@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fontSizeSelect: document.getElementById('fontSizeSelect'),
         layoutSelect: document.getElementById('layoutSelect'),
         shortcutsBtn: document.getElementById('shortcutsBtn'),
-        localeToggle: document.getElementById('localeToggle'),
+        uiLocaleSelect: document.getElementById('uiLocaleSelect'),
         themeToggle: document.getElementById('themeToggle'),
         mobileSwitcher: document.getElementById('mobileSwitcher'),
         // Output Panel
@@ -512,9 +512,11 @@ document.addEventListener('DOMContentLoaded', () => {
         setRuntimeBadge('', '');
     }
 
-    function switchLanguage(lang, runImmediately = true) {
+    function switchLanguage(lang, runImmediately = true, isInitialBoot = false) {
         if (!Examples.LANG_META[lang]) return;
-        saveActiveBufferFromEditor();
+        if (!isInitialBoot) {
+            saveActiveBufferFromEditor();
+        }
         state.lang = lang;
         el.languageSelect.value = lang;
         ensureInitialCodeForLang(lang);
@@ -1049,12 +1051,14 @@ ${state.webFiles.js || ''}
             schedulePersist();
         });
 
-        // Locale & Theme toggles
-        el.localeToggle.addEventListener('click', () => {
-            state.settings.locale = state.settings.locale === 'ar' ? 'en' : 'ar';
-            applySettings();
-            schedulePersist();
-        });
+        // 7-Language UI Selector & Theme Toggle
+        if (el.uiLocaleSelect) {
+            el.uiLocaleSelect.addEventListener('change', (e) => {
+                state.settings.locale = e.target.value || 'en';
+                applySettings();
+                schedulePersist();
+            });
+        }
         el.themeToggle.addEventListener('click', () => {
             state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
             applySettings();
@@ -1191,5 +1195,8 @@ ${state.webFiles.js || ''}
     initResizer();
     bindEvents();
     applySettings();
-    switchLanguage(state.lang, true);
+    switchLanguage(state.lang, true, true);
+    if (window.AppAdSense) {
+        window.AppAdSense.init();
+    }
 });

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — HTML Prettify Studio</title>
+    <meta name="description" content="Privacy Policy for HTML Prettify Studio covering client-side code processing, local storage, cookies, and Google AdSense disclosures.">
+    <!-- ADSENSE_HEAD_PLACEHOLDER -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header class="page-nav">
+        <a href="/" class="brand">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-title">HTML Prettify <span class="brand-edition">Studio</span></span>
+        </a>
+        <nav class="page-nav-links" aria-label="Main Navigation">
+            <a href="/">Workbench</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html" class="active">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-meta">LAST UPDATED: DECEMBER 30, 2026</div>
+        <h1>Privacy Policy</h1>
+        <p>Your privacy matters to us. This Privacy Policy explains how <strong>HTML Prettify Studio</strong> handles information when you visit or use our web application.</p>
+
+        <h2>1. Client-Side Code Processing</h2>
+        <p>All code that you paste, write, format, minify, or execute inside HTML Prettify Studio is processed strictly inside your local web browser. We do not transmit, log, inspect, or store your source code on our servers.</p>
+        <p>When you use the Share Link feature, your snippet is encoded into the URL hash fragment (<code>#share=...</code>). URL fragments are handled locally by browsers and are not sent in HTTP requests to servers.</p>
+
+        <h2>2. Browser Local Storage</h2>
+        <p>We use your browser's <code>localStorage</code> solely to save your editor preferences (such as theme, interface language, font size, indentation width, and draft buffers) and your cookie consent choice so your workspace persists across page reloads. You may clear this data anytime through your browser settings.</p>
+
+        <h2>3. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+        <p>To keep HTML Prettify Studio free for everyone, we use <strong>Google AdSense</strong> to display advertisements on our pages. Please note the following required disclosures:</p>
+        <ul>
+            <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</li>
+            <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</li>
+            <li>Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+            <li>Alternatively, users can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>.</li>
+            <li>For more information on how Google uses information from sites that use its services, visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Partner Sites Policy</a>.</li>
+        </ul>
+
+        <h2>4. Third-Party Libraries &amp; CDNs</h2>
+        <p>HTML Prettify Studio loads open-source client-side libraries (such as CodeMirror, JS-Beautify, Marked, DOMPurify, TypeScript, Pyodide, and sql.js) and fonts from public Content Delivery Networks (cdnjs, jsDelivr, and Google Fonts). Those providers may receive standard HTTP request metadata (such as IP address and browser user agent) necessary to deliver static files.</p>
+
+        <h2>5. Server Access Logs</h2>
+        <p>Standard web server logs (such as timestamp, requested path, HTTP status code, and user agent) may be retained temporarily by our cloud hosting infrastructure (Google Cloud Run) solely for security, reliability, and abuse prevention.</p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>HTML Prettify Studio does not knowingly collect personally identifiable information from children under 13 years of age.</p>
+
+        <h2>7. Your Rights (GDPR / CCPA)</h2>
+        <p>Depending on your jurisdiction, you have the right to manage or withdraw cookie consent at any time, opt out of personalized advertising, and request information about any data we hold. You can contact us directly via our <a href="contact.html">Contact page</a>.</p>
+    </main>
+
+    <footer class="site-footer" style="margin:0;">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>HTML Prettify Studio</strong>
+                <p>Fast, client-side multi-language code formatter, minifier, and live simulator.</p>
+            </div>
+            <nav class="footer-nav">
+                <a href="/">Workbench</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+        <div class="footer-copy"><span>&copy; 2026 HTML Prettify Studio. All rights reserved.</span></div>
+    </footer>
+
+    <script>
+        try {
+            const saved = JSON.parse(localStorage.getItem('html_prettify_studio_v2') || '{}');
+            if (saved.settings && saved.settings.theme) {
+                document.documentElement.setAttribute('data-theme', saved.settings.theme);
+            }
+        } catch (e) {}
+    </script>
+</body>
+</html>

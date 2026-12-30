@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — HTML Prettify Studio</title>
+    <meta name="description" content="Learn about HTML Prettify Studio, a fast, privacy-first multi-language code formatter, minifier, and live browser simulator.">
+    <!-- ADSENSE_HEAD_PLACEHOLDER -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header class="page-nav">
+        <a href="/" class="brand">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-title">HTML Prettify <span class="brand-edition">Studio</span></span>
+        </a>
+        <nav class="page-nav-links" aria-label="Main Navigation">
+            <a href="/">Workbench</a>
+            <a href="about.html" class="active">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="doc-container">
+        <div class="doc-meta">ABOUT THIS PROJECT</div>
+        <h1>About HTML Prettify Studio</h1>
+        <p><strong>HTML Prettify Studio</strong> is a free, browser-based developer workbench designed to help web developers, students, and engineers format, safely minify, validate, and execute code across 10 languages and modes without installing local toolchains or creating an account.</p>
+
+        <h2>Built for Speed, Safety &amp; Privacy</h2>
+        <p>Traditional online code runners upload your source files to remote backend containers. HTML Prettify Studio takes a privacy-first, client-side architecture: formatting, tokenizer-aware minification, JSON tree inspection, Markdown sanitization, SVG rendering, TypeScript transpilation, Python 3 (via Pyodide WebAssembly), and SQLite 3 (via sql.js WebAssembly) execute directly inside your browser.</p>
+
+        <h2>Key Capabilities</h2>
+        <ul>
+            <li><strong>Multi-File Web Studio:</strong> Edit HTML, CSS, and JavaScript side by side with a sandboxed live preview, responsive Desktop/Tablet/Mobile viewport frames, and an integrated Console Drawer.</li>
+            <li><strong>Tokenizer-Safe Minification:</strong> Preserves <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, string literals, and inline comments so minified HTML and scripts continue working cleanly.</li>
+            <li><strong>Global Accessibility:</strong> English-first interface with built-in translations for Arabic (RTL), Chinese, Hindi, Russian, German, and Spanish, plus high-contrast Dark and Light themes.</li>
+            <li><strong>Zero-Friction Workflows:</strong> Drag-and-drop local file import, single-click download/export, automatic local storage persistence, and URL-hash snippet sharing.</li>
+        </ul>
+
+        <div class="doc-callout">
+            <p style="margin:0;">Have feedback, found a bug, or want to request a new language mode? Reach out through our <a href="contact.html">Contact page</a>.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer" style="margin:0;">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>HTML Prettify Studio</strong>
+                <p>Fast, client-side multi-language code formatter, minifier, and live simulator.</p>
+            </div>
+            <nav class="footer-nav">
+                <a href="/">Workbench</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+        <div class="footer-copy"><span>&copy; 2026 HTML Prettify Studio. All rights reserved.</span></div>
+    </footer>
+
+    <script>
+        try {
+            const saved = JSON.parse(localStorage.getItem('html_prettify_studio_v2') || '{}');
+            if (saved.settings && saved.settings.theme) {
+                document.documentElement.setAttribute('data-theme', saved.settings.theme);
+            }
+        } catch (e) {}
+    </script>
+</body>
+</html>
