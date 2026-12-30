@@ -1,0 +1,14 @@
+<p>Modern web APIs and vector UI assets rely heavily on two text-based formats: <strong>JSON</strong> for structured data exchange and <strong>SVG</strong> for resolution-independent graphics. Inspecting and validating both formats cleanly saves hours of frustrating debugging.</p>
+
+<h2>Common JSON Syntax Mistakes</h2>
+<p>Unlike JavaScript object literals, RFC 8259 JSON is strict. The most frequent validation failures include:</p>
+<ul>
+  <li><strong>Trailing commas</strong> after the last property in an object or item in an array.</li>
+  <li><strong>Single quotes</strong> instead of double quotes around keys or string values.</li>
+  <li><strong>Unquoted keys</strong> or JavaScript-style <code>// comments</code> left inside configuration payloads.</li>
+</ul>
+
+<p>Using an interactive JSON Tree Inspector lets you validate structure immediately, measure payload size and nesting depth, and collapse large arrays to locate the exact key you need.</p>
+
+<h2>Keeping SVG Files Crisp and Safe</h2>
+<p>Inline SVGs exported from design tools often contain redundant editor metadata, huge decimal precision, and missing <code>viewBox</code> attributes. Always verify that your root <code>&lt;svg&gt;</code> declares an explicit <code>viewBox</code> so it scales smoothly across responsive containers, and sanitize untrusted SVG markup with DOMPurify before injecting it into web pages to block embedded XSS scripts.</p>

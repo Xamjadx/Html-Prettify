@@ -1,0 +1,22 @@
+<p>Readable HTML is the foundation of maintainable frontend codebases. When markup grows across components, emails, or legacy templates, inconsistent indentation and deeply nested tags make bugs easy to miss and code reviews painfully slow.</p>
+
+<h2>1. Standardize Indentation Width Across Your Team</h2>
+<p>Whether your team chooses 2 spaces or 4 spaces, consistency matters far more than the number itself. Avoid mixing tabs and spaces in the same file, because different editors render tab stops differently and create noisy diffs in Git pull requests.</p>
+
+<h2>2. Keep Semantic Landmarks Clear</h2>
+<p>Prefer semantic HTML5 landmarks such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> over generic nested <code>&lt;div&gt;</code> soup. Screen readers, search engines, and fellow engineers can immediately understand document hierarchy at a glance.</p>
+
+<pre>&lt;main&gt;
+    &lt;article class="card"&gt;
+        &lt;header&gt;
+            &lt;h1&gt;Clean Semantic Markup&lt;/h1&gt;
+        &lt;/header&gt;
+        &lt;p&gt;Readable structure makes CSS and accessibility effortless.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;</pre>
+
+<h2>3. Always Declare Charset and Viewport First</h2>
+<p>Placing <code>&lt;meta charset="UTF-8"&gt;</code> as the first tag inside <code>&lt;head&gt;</code> guarantees the browser interprets non-ASCII characters (such as Arabic, Chinese, Hindi, or Cyrillic) correctly before parsing the title or scripts.</p>
+
+<h2>4. Separate Formatting From Minification</h2>
+<p>Write and commit human-readable formatted HTML in your repository, and only minify assets during delivery or testing. You can paste any messy single-line markup into our interactive <strong>HTML Prettify Studio</strong> on the homepage and press <code>Ctrl + Shift + F</code> to re-indent it cleanly in milliseconds.</p>

@@ -1,0 +1,23 @@
+<p>If you have ever run an online HTML minifier and watched your interactive buttons suddenly stop working, a naive regular expression was almost certainly the culprit. Understanding why regex-based minification fails helps you ship smaller pages without breaking production code.</p>
+
+<h2>The Classic Single-Line Comment Trap</h2>
+<p>Many quick minifier scripts do something like <code>html.replace(/\n/g, '')</code>. Now look at what happens when your page contains an inline script with a <code>//</code> comment:</p>
+
+<pre>&lt;script&gt;
+// Initialize counter
+const count = 42;
+console.log(count);
+&lt;/script&gt;</pre>
+
+<p>When all newlines are stripped blindly, the entire script collapses onto one line starting with <code>// Initialize counter const count = 42; console.log(count);</code> — turning your entire JavaScript program into a single comment!</p>
+
+<h2>Preserving Sensitive Elements</h2>
+<p>A production-grade HTML minifier must also protect whitespace inside elements where spaces and line breaks are visually meaningful:</p>
+<ul>
+  <li><code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> blocks displaying code snippets or ASCII art.</li>
+  <li><code>&lt;textarea&gt;</code> default text values.</li>
+  <li>String literals and template literals inside <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> blocks, as well as spaces around operators inside CSS <code>calc(100% - 24px)</code>.</li>
+</ul>
+
+<h2>How Tokenizer-Aware Minification Solves It</h2>
+<p>Instead of running global regex replacements across raw text, a state-aware tokenizer scans characters sequentially, tracks whether the parser is inside a string, template literal, block comment, or single-line comment, strips comments safely, and preserves sensitive HTML elements untouched. Test it directly on our homepage using the <strong>Messy HTML</strong> template and clicking <strong>Minify</strong>.</p>

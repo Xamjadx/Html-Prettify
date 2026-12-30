@@ -1,0 +1,21 @@
+<p>Historically, executing Python or SQL queries from a website required provisioning backend servers, Docker containers, rate limiters, and strict execution timeouts to protect against untrusted user code. WebAssembly (WASM) completely transforms that architecture.</p>
+
+<h2>Python 3 Inside the Browser with Pyodide</h2>
+<p><strong>Pyodide</strong> compiles the official CPython interpreter to WebAssembly so standard Python 3 code executes natively inside a browser tab at near-native speed. Because the interpreter runs inside the visitor's own browser sandbox:</p>
+<ul>
+  <li>Zero server CPU cost or cold-start container latency.</li>
+  <li>Complete privacy — user scripts and datasets never leave the local machine.</li>
+  <li>Instant feedback on stdout, stderr, and Python tracebacks.</li>
+</ul>
+
+<h2>In-Memory SQLite Analytics with sql.js</h2>
+<p><strong>sql.js</strong> brings full SQLite 3 compiled to WebAssembly right into client-side JavaScript. Every time you click <strong>Run</strong> in SQL mode, a clean in-memory database is initialized so you can test <code>CREATE TABLE</code>, <code>INSERT</code>, <code>JOIN</code>, and <code>GROUP BY</code> queries repeatedly without stale table errors.</p>
+
+<pre>SELECT category, COUNT(*) AS orders, SUM(quantity * price) AS revenue
+FROM sales
+JOIN products ON products.id = sales.product_id
+GROUP BY category
+ORDER BY revenue DESC;</pre>
+
+<h2>Lazy Loading Keeps Initial Page Speed Fast</h2>
+<p>Because WebAssembly runtimes are several megabytes, good web performance requires loading them <em>on demand</em> only when a visitor actively runs Python or SQL. That keeps First Contentful Paint fast for everyday HTML, CSS, JavaScript, and JSON users while still unlocking full multi-language execution when needed.</p>
